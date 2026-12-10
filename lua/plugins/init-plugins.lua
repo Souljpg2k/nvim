@@ -9,6 +9,7 @@ return {
 			})
 			vim.lsp.enable({
 				"nixd",
+				"clangd",
 				"ts_ls",
 				"html",
 				"cssls",
@@ -19,6 +20,7 @@ return {
 				"gopls",
 				"bashls",
 				"rust_analyzer",
+				"qmlls",
 			})
 		end,
 	},
@@ -30,6 +32,8 @@ return {
 			folds = { enable = true },
 			ensure_installed = {
 				"bash",
+				"c",
+				"cpp",
 				"css",
 				"html",
 				"javascript",
@@ -47,6 +51,7 @@ return {
 				"gosum",
 				"rust",
 				"vim",
+				"qmljs",
 			},
 		},
 	},
@@ -79,10 +84,21 @@ return {
 		},
 	},
 	{
+		"lewis6991/gitsigns.nvim",
+		opts = {
+			signs = {
+				add = { text = "+" },
+				delete = { text = "-" },
+			},
+		},
+	},
+	{
 		"stevearc/conform.nvim",
 		event = { "BufWritePre" },
 		opts = {
 			formatters_by_ft = {
+				c = { "clang-format" },
+				cpp = { "clang-format" },
 				lua = { "stylua" },
 				nix = { "nixfmt" },
 				html = { "prettier" },
@@ -91,6 +107,9 @@ return {
 			formatters = {
 				prettier = {
 					prepend_args = { "--tab-width", "4" },
+				},
+				["clang-format"] = {
+					prepend_args = { "--style={BasedOnStyle: LLVM, IndentWidth: 4}" },
 				},
 			},
 			default_format_opts = {
